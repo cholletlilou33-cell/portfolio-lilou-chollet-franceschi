@@ -50,11 +50,19 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 }
 
+const passionParallax = document.querySelector('.event-passion');
+const updatePassionParallax = () => {
+  if (!passionParallax || reduceMotion) return;
+  const rect = passionParallax.getBoundingClientRect();
+  const offset = Math.max(-90, Math.min(90, -rect.top * 0.12));
+  passionParallax.style.setProperty('--parallax-offset', `${offset}px`);
+};
+
 const updateScrollChrome = () => {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0;
   document.documentElement.style.setProperty('--scroll-progress', `${progress}%`);
-  header?.classList.toggle('is-scrolled', window.scrollY > 36);
+  header?.classList.toggle('is-scrolled', window.scrollY > 36);\n  updatePassionParallax();
 };
 
 document.querySelectorAll('.campaign-lane-track').forEach((track) => {
